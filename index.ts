@@ -11,7 +11,7 @@ function scratchDirectory(ctx: ExtensionContext) {
 }
 
 // Pi exits when this is the agent's whole reply.
-const allClear = "All clear";
+const allClear = "All clear.";
 
 function instructions(dir: string, forkedAt?: string) {
   return [
@@ -48,7 +48,7 @@ export default function cleanup(pi: ExtensionAPI) {
         pending = randomUUID();
         ctx.ui.notify(ctx.isIdle() ? "Cleaning up before exit." : "Cleanup queued after the current work.", "info");
         const header = ctx.sessionManager.getHeader();
-        pi.sendMessage({ customType: "cleanup", details: pending, content: instructions(dir, header?.parentSession && header.timestamp), display: false },
+        pi.sendMessage({ customType: "cleanup", details: pending, content: instructions(dir, header?.parentSession && header.timestamp), display: true },
           { triggerTurn: true, deliverAs: "followUp" });
       },
     });
